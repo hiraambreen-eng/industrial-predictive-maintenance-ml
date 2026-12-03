@@ -9,3 +9,7 @@
 - [ ] Obtain separate explicit Project 03 publication approval.
 
 Proposed repository is `hiraambreen-eng/industrial-predictive-maintenance-ml`. Proposed topics are python, machine-learning, predictive-maintenance, industrial-ai, time-series, scikit-learn, fault-detection, condition-monitoring, streamlit and feature-engineering.
+
+## Phase II scientific audit
+
+- [x] Reconcile frozen eligibility, verify the majority baseline and disclose weak held-out performance. [Scientific audit](SCIENTIFIC_AUDIT.md)

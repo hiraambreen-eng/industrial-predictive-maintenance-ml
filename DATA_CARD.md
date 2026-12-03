@@ -20,3 +20,7 @@ The audit found zero missing cells, infinite sensor values, exact duplicates, du
 UCI repeats report number 1 and gives an inconsistent April 30 maintenance note for the May failure. The internal IDs preserve the original intervals and the note is not used for labels. The exclusion period adds an assumed 24-hour recovery interval. A negative window has no documented onset and a sufficiently observable future horizon. Unreported events can remain in the negative class.
 
 The supervised split is project-specific. Training ends before June 1, validation before July 1 and test continues through available data. UCI's first-month suggestion would omit documented positive training examples for this formulation. The manifest records every candidate and exclusion. The exclusion counts are 9,405 training, 2,253 validation and 5,249 test. Gap-based eligibility reduces the monitored duration and can bias which operating conditions are represented.
+
+## Phase II scientific audit
+
+The [scientific audit](SCIENTIFIC_AUDIT.md) splits the frozen exclusions into missing history samples, endpoint and internal gaps, partition boundaries, active failure and assumed recovery. It also reports independently overlapping conditions.

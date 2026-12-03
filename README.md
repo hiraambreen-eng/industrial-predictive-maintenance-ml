@@ -48,3 +48,7 @@ Read the [solution manual](SOLUTION_MANUAL.md), [data card](DATA_CARD.md), [mode
 ## Data and licensing
 
 Davari, N., Veloso, B., Ribeiro, R., & Gama, J. (2021). MetroPT-3 Dataset. UCI Machine Learning Repository. DOI [10.24432/C5VW3R](https://doi.org/10.24432/C5VW3R). Data license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Project code licensing awaits owner confirmation.
+
+## Phase II scientific audit
+
+The benchmark has weak held-out generalization. Always-negative accuracy was 91.10% with zero recall. See the [scientific audit](SCIENTIFIC_AUDIT.md) for exclusion accounting, coverage and the full comparison.

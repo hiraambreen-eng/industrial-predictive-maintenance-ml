@@ -47,3 +47,7 @@ For a manual dashboard check, launch Streamlit, open the URL printed by the serv
 **Why can accuracy be high while the model performs poorly?** Negatives dominate. A model can classify many negatives correctly while missing most positive windows.
 
 **Does one detected failure establish useful early warning?** It shows one warning on this retrospective event. The false-alert burden, precision, and missing warning windows remain important, and evaluation across more events and machines is needed.
+
+## Phase II scientific audit
+
+Run the read-only replay with .\.venv\Scripts\python.exe audit.py. It separates independently triggered flags from the first exclusion reason. See the [scientific audit](SCIENTIFIC_AUDIT.md) for the printed counts and examples.

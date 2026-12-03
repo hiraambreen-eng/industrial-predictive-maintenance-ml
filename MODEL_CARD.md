@@ -23,3 +23,7 @@ The held-out positive prevalence was 0.0890. At the operating threshold one elig
 The model is suitable for retrospective investigation and teaching. One machine, one test event, missing observation periods and incomplete failure reporting limit interpretation. Performance does not establish risk calibration, deployment readiness, remaining useful life or reliable safety decisions.
 
 The 269,072-byte local artifact records package versions, input hashes, seed, features and validation comparison. Reloading reproduced test scores with absolute tolerance 10⁻¹².
+
+## Phase II scientific audit
+
+Compared with the always-negative baseline, the selected model had lower accuracy, balanced accuracy, AP and ROC-AUC. A small number of alerts detected the July event. The [scientific audit](SCIENTIFIC_AUDIT.md) documents coverage, event differences and the full comparison.

@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from experiment import ARTIFACT, event_metrics, metrics, threshold_for
+from audit import reasons
 from pipeline import FEATURES, H, RESULTS, SIGNALS, W, build, classify, definitions, load, summarize
 
 
@@ -92,6 +93,29 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([result[k] for k in ("tn","fp","fn","tp")],[1,1,1,1])
         self.assertEqual(result["f1"],.5)
         self.assertIsNone(metrics([0,0],np.array([.1,.2]),.5)["roc_auc"])
+
+    def test_gap_and_incomplete_horizon_accounting(self):
+        t = pd.Timestamp("2020-06-02")
+        index = pd.date_range(t-W, t+H, freq="10s")
+        index = index[(index < t-pd.Timedelta(minutes=30)) |
+                      (index > t-pd.Timedelta(minutes=28))]
+        index = index[index <= t+H-pd.Timedelta(minutes=2)]
+        ns = index.as_unit("ns").asi8
+        gaps = np.r_[0, np.cumsum(np.diff(ns) > 60*10**9)]
+        flags, hits = reasons(t,t-W,t+2*H,ns,np.ones(len(ns),dtype=bool),gaps,[],10)
+        self.assertFalse(hits)
+        self.assertFalse(flags["insufficient_samples"])
+        self.assertTrue(flags["internal_history_gap"])
+        self.assertTrue(flags["incomplete_negative_horizon"])
+        self.assertFalse(flags["partition_boundary"])
+
+    def test_frozen_majority_comparison(self):
+        y = np.r_[np.zeros(655), np.ones(64)]
+        result = metrics(y, np.zeros(len(y)), .5)
+        self.assertEqual((result["tn"],result["fn"]),(655,64))
+        self.assertEqual(result["balanced_accuracy"],.5)
+        self.assertEqual(result["recall"],0)
+        self.assertIsNone(result["precision"])
 
     def test_event_episodes(self):
         table=pd.DataFrame({"time":pd.to_datetime(["2020-07-15 12:00","2020-07-15 12:15",

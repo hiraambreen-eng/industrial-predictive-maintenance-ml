@@ -19,6 +19,18 @@ if not (RESULTS/"evaluation.json").is_file():
 report=json.loads((RESULTS/"evaluation.json").read_text(encoding="utf-8"))
 
 
+def held_out_caution():
+    operating = report["operating"] or report["default"]
+    event_count = len(report["events"])
+    st.warning(
+        f"Poor held-out generalization. Positive-window recall was {operating['recall']:.2%}, "
+        f"with {report['false_episodes']} false-alert episodes and "
+        f"{report['episodes_per_monitoring_day']:.2f} per equivalent monitoring day. "
+        f"The test included {event_count} independent documented failure event. "
+        "Risk scores are advisory and uncalibrated."
+    )
+
+
 @st.cache_data
 def feature_rows():
     return pd.read_csv(FEATURES,parse_dates=["time"])
@@ -48,6 +60,7 @@ def latest_window(at):
 
 
 if page=="Overview":
+    held_out_caution()
     st.write("The UCI MetroPT-3 dataset records compressor sensor measurements from a railway air production unit. "
              "The model estimates risk of a documented failure onset within the next 24 hours.")
     cols=st.columns(3)
@@ -74,6 +87,7 @@ elif page in ("Sensor monitoring","Failure risk"):
         st.caption("Advisory historical assessment. Do not use for safety decisions.")
     latest_window(at)
 elif page=="Model evaluation":
+    held_out_caution()
     st.subheader("Validation model comparison")
     st.dataframe(pd.DataFrame({k:v["default"] for k,v in report["validation"].items()}).T)
     st.subheader("Frozen held-out evaluation")
