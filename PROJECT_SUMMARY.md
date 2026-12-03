@@ -19,7 +19,7 @@ At the selected threshold, false-positive windows had a median window-mean motor
 
 The unit and artifact suite passed 10 tests with zero failures and zero skips in 0.444 seconds. All six dashboard sections passed Streamlit AppTest and the test timestamp score matched the stored prediction to five-decimal display precision. A loopback server health check passed. Visual browser inspection and screenshots remain unverified. Historical eligible timestamp selection is the dashboard input route.
 
-The project is prepared locally. Ownership confirmation for the proposed MIT code license and separate publication approval are pending.
+The owner confirmed the MIT code license and approved public publication. UCI's dataset retains its separate CC BY 4.0 license.
 
 ## Phase II scientific audit
 

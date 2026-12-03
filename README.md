@@ -1,6 +1,6 @@
 # Industrial Predictive Maintenance with MetroPT-3
 
-A retrospective research prototype that ranks 24-hour documented air-leak risk for one railway compressor. It uses trailing sensor windows, chronological partitions, scikit-learn models and a six-section Streamlit dashboard.
+A retrospective, leakage-aware predictive maintenance benchmark and educational research prototype that ranks 24-hour documented air-leak risk for one railway compressor. It uses trailing sensor windows, chronological partitions, scikit-learn models and a six-section Streamlit dashboard.
 
 ## Reproduce on Windows
 
@@ -16,6 +16,7 @@ $python = '.\.venv\Scripts\python.exe'
 & $python experiment.py evaluate
 & $python figures.py
 & $python -m unittest -v
+& $python verify_dashboard.py
 & $python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
@@ -47,7 +48,7 @@ Read the [solution manual](SOLUTION_MANUAL.md), [data card](DATA_CARD.md), [mode
 
 ## Data and licensing
 
-Davari, N., Veloso, B., Ribeiro, R., & Gama, J. (2021). MetroPT-3 Dataset. UCI Machine Learning Repository. DOI [10.24432/C5VW3R](https://doi.org/10.24432/C5VW3R). Data license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Project code licensing awaits owner confirmation.
+Davari, N., Veloso, B., Ribeiro, R., & Gama, J. (2021). MetroPT-3 Dataset. UCI Machine Learning Repository. DOI [10.24432/C5VW3R](https://doi.org/10.24432/C5VW3R). Data license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original project code is available under the [MIT License](LICENSE). The dataset remains separately licensed under CC BY 4.0.
 
 ## Phase II scientific audit
 
